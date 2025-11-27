@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Defender Pro DryFire Trainer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-root">
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="screen active">
+      <header class="app-header">
+        <h1>Defender Pro</h1>
+        <p class="subtitle">DryFire Trainer</p>
+      </header>
+      <main class="card-grid">
+        <article class="mode-card" data-mode="bullseye">
+          <img src="assets/Bullseye.png" alt="Bullseye" class="card-img">
+          <div class="card-footer">
+            <h2>Bullseye</h2>
+            <p>Timed accuracy – 5, 10 or 25 shots.</p>
+          </div>
+        </article>
+        <article class="mode-card" data-mode="tic">
+          <img src="assets/Tic Tac Toe.png" alt="Tic Tac Toe" class="card-img">
+          <div class="card-footer">
+            <h2>Tic Tac Toe</h2>
+            <p>Two–player grid duel. X vs O.</p>
+          </div>
+        </article>
+        <article class="mode-card" data-mode="duel">
+          <img src="assets/Draw Dual.png" alt="Draw Duel" class="card-img">
+          <div class="card-footer">
+            <h2>Draw Duel</h2>
+            <p>Random-delay draw &amp; fire duel.</p>
+          </div>
+        </article>
+        <article class="mode-card" data-mode="intruder">
+          <img src="assets/Intruder.png" alt="Intruder" class="card-img">
+          <div class="card-footer">
+            <h2>Intruder</h2>
+            <p>React to threat at random time.</p>
+          </div>
+        </article>
+      </main>
+      <footer class="home-footer">
+        <button id="view-history-btn" class="secondary-btn">View Round History</button>
+        <p class="hint">Tip: mount your camera so the printed target fills most of the frame.</p>
+      </footer>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen">
+      <header class="game-header">
+        <button id="back-home-btn" class="ghost-btn">&larr; Back</button>
+        <h2 id="game-title">Mode</h2>
+        <span id="game-status" class="status-pill">Idle</span>
+      </header>
+
+      <main class="game-layout">
+        <div class="video-pane">
+          <video id="camera" autoplay playsinline></video>
+          <canvas id="overlay"></canvas>
+          <div id="countdown-overlay" class="countdown hidden"></div>
+        </div>
+        <aside class="control-pane">
+          <div class="control-row">
+            <label>Round size</label>
+            <select id="round-size-select">
+              <option value="5">5 shots</option>
+              <option value="10" selected>10 shots</option>
+              <option value="25">25 shots</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label>Distance</label>
+            <select id="distance-select">
+              <option value="3">3 yards</option>
+              <option value="5" selected>5 yards</option>
+              <option value="7">7 yards</option>
+              <option value="10">10 yards</option>
+            </select>
+          </div>
+
+          <div class="button-row">
+            <button id="calibrate-btn" class="secondary-btn">Calibrate Target</button>
+            <button id="start-round-btn" class="primary-btn">Start Round</button>
+            <button id="stop-round-btn" class="danger-btn">Stop</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Shots</span>
+              <span id="stat-shots" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Score</span>
+              <span id="stat-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Best</span>
+              <span id="stat-best" class="stat-value">–</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Last</span>
+              <span id="stat-last" class="stat-value">–</span>
+            </div>
+          </div>
+
+          <div id="game-log" class="log-panel"></div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- REPLAY SCREEN -->
+    <section id="replay-screen" class="screen">
+      <header class="game-header">
+        <button id="replay-back-btn" class="ghost-btn">&larr; Back</button>
+        <h2>Round Replay</h2>
+        <span id="replay-meta" class="status-pill">Meta</span>
+      </header>
+      <main class="replay-layout">
+        <div class="video-pane">
+          <canvas id="replay-canvas"></canvas>
+        </div>
+        <aside class="control-pane">
+          <div class="button-row">
+            <button id="replay-play-btn" class="primary-btn">Play Replay</button>
+          </div>
+          <div id="replay-log" class="log-panel"></div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- HISTORY SCREEN -->
+    <section id="history-screen" class="screen">
+      <header class="game-header">
+        <button id="history-back-btn" class="ghost-btn">&larr; Back</button>
+        <h2>Round History</h2>
+      </header>
+      <main class="history-layout">
+        <ul id="history-list" class="history-list"></ul>
+      </main>
+    </section>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
